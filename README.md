@@ -7,7 +7,7 @@
 
 Demo sistem basis data terdistribusi untuk domain **e-commerce sederhana**. Aplikasi Node.js (Express) berperan sebagai **query router** sekaligus **koordinator transaksi global** di atas 3 shard PostgreSQL. Proyek ini mendemonstrasikan fragmentasi horizontal, replikasi penuh tabel referensi, transaksi lintas shard dengan two-phase commit (2PC), dan query scatter-gather.
 
-> **Tugas DDBMS** - Mata kuliah Komputasi Paralel dan Terdistribusi C
+> **Tugas DDBMS** - Mata kuliah Komputasi Paralel dan Terdistribusi
 > **Nama:** Rifat Pratama · **NIM:** 2330511050 · **Prodi:** Teknik Informatika / 7C
 
 ## Daftar Isi
