@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","pg":"^8.12.0"},"description":"Demo DDBMS: hash sharding, replikasi tabel referensi, scatter-gather, transaksi 2PC (Node.js + PostgreSQL 2 shard)","engines":{"node":">=18"},"main":"server.js","name":"ddbms-demo","private":true,"scripts":{"seed":"node seed.js","start":"node server.js"},"version":"1.0.0"}

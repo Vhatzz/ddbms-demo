@@ -1,0 +1,38 @@
+services:
+  shard1:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: shop
+    ports:
+      - "5433:5432"
+    command: ["postgres", "-c", "max_prepared_transactions=10"]
+    volumes:
+      - shard1-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  shard2:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: shop
+    ports:
+      - "5434:5432"
+    command: ["postgres", "-c", "max_prepared_transactions=10"]
+    volumes:
+      - shard2-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+  shard3:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: shop
+    ports:
+      - "5435:5432"
+    command: ["postgres", "-c", "max_prepared_transactions=10"]
+    volumes:
+      - shard3-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  shard1-data:
+  shard2-data:
+  shard3-data:

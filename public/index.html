@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>ddbms-demo</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;max-width:900px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}section{margin-bottom:2rem}input{width:7rem}button{cursor:pointer}</style>
+</head><body>
+<h1>ddbms-demo — 3 shard PostgreSQL</h1>
+<p>Shard pelanggan = hash MD5(id) mod jumlah shard. Region hanya atribut. Tabel <code>products</code> direplikasi penuh ke semua shard.</p>
+
+<section><h2>Statistik sebaran (GET /stats)</h2><pre id="stats">memuat…</pre>
+<button onclick="load()">Muat ulang semua</button></section>
+
+<section><h2>Tambah pelanggan</h2>
+<input id="cid" type="number" placeholder="id"> <input id="cname" placeholder="nama">
+<select id="cregion"><option>Jawa</option><option>Sumatera</option></select>
+<button onclick="addCustomer()">Tambah</button> <span id="cmsg"></span></section>
+
+<section><h2>Transfer saldo (lintas shard = 2PC)</h2>
+dari <input id="from" type="number"> ke <input id="to" type="number">
+jumlah <input id="amount" type="number" value="250">
+<button onclick="transfer()">Transfer</button> <span id="tmsg"></span>
+<pre id="total"></pre></section>
+
+<section><h2>Produk (replikasi penuh, baca dari replika acak)</h2><pre id="products">memuat…</pre></section>
+
+<section><h2>Semua pelanggan (scatter-gather GET /customers)</h2>
+<table><thead><tr><th>id</th><th>nama</th><th>region</th><th>saldo</th><th>shard</th></tr></thead>
+<tbody id="rows"></tbody></table></section>
+
+<script>
+const j = async (u, o) => { const r = await fetch(u, o); const d = await r.json(); if (!r.ok) throw new Error(d.error || r.status); return d; };
+async function load() {
+  try { document.getElementById('stats').textContent = JSON.stringify(await j('/stats')); }
+  catch (e) { document.getElementById('stats').textContent = 'ERROR: ' + e.message; }
+  try { document.getElementById('total').textContent = 'total-balance: ' + JSON.stringify(await j('/total-balance')); }
+  catch (e) { document.getElementById('total').textContent = 'total-balance ERROR: ' + e.message; }
+  try { document.getElementById('products').textContent = JSON.stringify(await j('/products'), null, 1); }
+  catch (e) { document.getElementById('products').textContent = 'ERROR: ' + e.message; }
+  try {
+    const cs = await j('/customers');
+    document.getElementById('rows').innerHTML = cs.map(c =>
+      `<tr><td>${c.id}</td><td>${c.name}</td><td>${c.region}</td><td>${c.balance}</td><td>${c.shard}</td></tr>`).join('');
+  } catch (e) { document.getElementById('rows').innerHTML = `<tr><td colspan="5">ERROR: ${e.message}</td></tr>`; }
+}
+async function addCustomer() {
+  const m = document.getElementById('cmsg');
+  try {
+    const d = await j('/customers', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: +cid.value, name: cname.value, region: cregion.value }) });
+    m.textContent = `masuk shard ${d.shard}`; load();
+  } catch (e) { m.textContent = 'ERROR: ' + e.message; }
+}
+async function transfer() {
+  const m = document.getElementById('tmsg');
+  try {
+    const d = await j('/transfer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: +from.value, to: +to.value, amount: +amount.value }) });
+    m.textContent = JSON.stringify(d); load();
+  } catch (e) { m.textContent = 'ERROR: ' + e.message; }
+}
+load();
+</script></body></html>
