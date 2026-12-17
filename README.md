@@ -1,4 +1,4 @@
-# ddbms-demo — Aplikasi Web Database Terdistribusi (3 Shard)
+# DDBMS DEMO - Aplikasi Web Database Terdistribusi (3 Shard)
 
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-query%20router-000000?logo=express&logoColor=white)
@@ -7,7 +7,7 @@
 
 Demo sistem basis data terdistribusi untuk domain **e-commerce sederhana**. Aplikasi Node.js (Express) berperan sebagai **query router** sekaligus **koordinator transaksi global** di atas 3 shard PostgreSQL. Proyek ini mendemonstrasikan fragmentasi horizontal, replikasi penuh tabel referensi, transaksi lintas shard dengan two-phase commit (2PC), dan query scatter-gather.
 
-> **Tugas DDBMS** — Mata kuliah Komputasi Paralel dan Terdistribusi C
+> **Tugas DDBMS** - Mata kuliah Komputasi Paralel dan Terdistribusi C
 > **Nama:** Rifat Pratama · **NIM:** 2330511050 · **Prodi:** Teknik Informatika / 7C
 
 ## Daftar Isi
